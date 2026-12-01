@@ -425,3 +425,98 @@ if (signupForm) {
     }
   });
 }
+
+const metodoPlans = {
+  basico: { name: "Método Lippy Básico", price: "39,90 €" },
+  intermediario: { name: "Método Lippy Intermediário", price: "59,90 €" },
+  avancado: { name: "Método Lippy Avançado", price: "89,90 €" }
+};
+const checkoutSummary = document.querySelector("#plan-summary");
+const checkoutOptions = document.querySelector("#plan-options");
+const paymentForm = document.querySelector("#payment-form");
+if (checkoutSummary && checkoutOptions && paymentForm) {
+  const selectedPlan = new URLSearchParams(window.location.search).get("plano");
+  if (selectedPlan && Object.prototype.hasOwnProperty.call(metodoPlans, selectedPlan)) {
+    const plan = metodoPlans[selectedPlan];
+    document.querySelector("#checkout-plan-name").textContent = plan.name;
+    document.querySelector("#checkout-plan-price").textContent = plan.price;
+    document.querySelector("#pay-button").textContent = `Pagar ${plan.price}`;
+    checkoutSummary.hidden = false;
+    paymentForm.hidden = false;
+  } else {
+    checkoutOptions.hidden = false;
+  }
+}
+
+if (paymentForm && !paymentForm.hidden) {
+  const cardName = document.querySelector("#card-name");
+  const cardNumber = document.querySelector("#card-number");
+  const cardExpiry = document.querySelector("#card-exp");
+  const cardCvc = document.querySelector("#card-cvc");
+  const paymentEmail = document.querySelector("#payment-email");
+  const paymentStatus = document.querySelector("#payment-status");
+  const paymentResult = document.querySelector("#payment-result");
+  const paymentSuccess = document.querySelector("#payment-success");
+  const checkoutFields = [
+    { input: cardName, error: "Indica o nome no cartão.", valid: (field) => Boolean(field.value.trim()) },
+    { input: cardNumber, error: "Indica os 16 dígitos do cartão.", valid: (field) => field.value.replace(/\s/g, "").length === 16 },
+    { input: cardExpiry, error: "Indica uma validade válida no formato MM/AA.", valid: (field) => /^(0[1-9]|1[0-2])\/\d{2}$/.test(field.value) },
+    { input: cardCvc, error: "Indica um CVC com 3 ou 4 dígitos.", valid: (field) => /^\d{3,4}$/.test(field.value) },
+    { input: paymentEmail, error: "Indica um endereço de email válido.", valid: (field) => Boolean(field.value.trim()) && field.validity.valid }
+  ];
+
+  const updateFieldValidation = (field) => {
+    const { input, error, valid } = field;
+    const errorElement = document.querySelector(`#${input.getAttribute("aria-describedby")}`);
+    const isValid = valid(input);
+    input.setAttribute("aria-invalid", String(!isValid));
+    input.closest(".payment-field").classList.toggle("is-invalid", !isValid);
+    errorElement.textContent = isValid ? "" : error;
+    return isValid;
+  };
+
+  cardNumber.addEventListener("input", () => {
+    const digits = cardNumber.value.replace(/\D/g, "").slice(0, 16);
+    cardNumber.value = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+    if (cardNumber.getAttribute("aria-invalid") === "true") {
+      updateFieldValidation(checkoutFields.find((field) => field.input === cardNumber));
+    }
+  });
+  cardExpiry.addEventListener("input", () => {
+    const digits = cardExpiry.value.replace(/\D/g, "").slice(0, 4);
+    cardExpiry.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+    if (cardExpiry.getAttribute("aria-invalid") === "true") {
+      updateFieldValidation(checkoutFields.find((field) => field.input === cardExpiry));
+    }
+  });
+  cardCvc.addEventListener("input", () => {
+    cardCvc.value = cardCvc.value.replace(/\D/g, "").slice(0, 4);
+    if (cardCvc.getAttribute("aria-invalid") === "true") {
+      updateFieldValidation(checkoutFields.find((field) => field.input === cardCvc));
+    }
+  });
+  checkoutFields.filter((field) => field.input === cardName || field.input === paymentEmail).forEach(({ input }) => {
+    input.addEventListener("input", () => {
+      if (input.getAttribute("aria-invalid") === "true") {
+        updateFieldValidation(checkoutFields.find((field) => field.input === input));
+      }
+    });
+  });
+
+  paymentForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const invalidFields = checkoutFields.filter((field) => !updateFieldValidation(field));
+    if (invalidFields.length > 0) {
+      paymentStatus.className = "form-status error";
+      paymentStatus.textContent = "Verifica os campos assinalados.";
+      invalidFields[0].input.focus();
+      return;
+    }
+
+    paymentForm.reset();
+    paymentForm.hidden = true;
+    paymentStatus.textContent = "";
+    paymentResult.hidden = false;
+    paymentSuccess.textContent = "Pagamento simulado com sucesso (demonstração)";
+  });
+}

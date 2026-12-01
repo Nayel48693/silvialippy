@@ -506,3 +506,39 @@ p:not(.eyebrow) { font-size: 1rem; }
   .footer-bottom { flex-direction: column; align-items: center; gap: .6rem; text-align: center; }
   .section-heading::before { inset-inline: 0; }
 }
+.plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.plan-card { display: flex; flex-direction: column; align-items: flex-start; }
+.plan-card h3 { margin: .55rem 0 .1rem; }
+.plan-card .price { margin: .8rem 0; font-size: clamp(2rem, 3vw, 2.5rem); }
+.plan-description { margin: 0 0 .8rem !important; color: var(--muted); line-height: 1.6; }
+.plan-card .check-list { margin-bottom: 1.2rem; }
+.plan-card .button { margin-top: auto; }
+.plan-summary { max-width: 560px; margin: 0 auto 2rem; }
+.plan-summary h2 { margin: .5rem 0; }
+.plan-options[hidden] { display: none; }
+@media (max-width: 900px) {
+  .plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .plan-grid { grid-template-columns: 1fr; }
+}
+.checkout-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; gap: 1.5rem; }
+.plan-options { grid-column: 1 / -1; }
+.checkout-summary { align-self: start; }
+.checkout-summary h2 { margin: 0 0 .8rem; font-size: clamp(1.5rem, 3vw, 2rem); }
+.checkout-summary h3 { margin: 0; font-size: 1.15rem; }
+.checkout-summary .price { margin: .5rem 0 1.2rem; }
+.checkout-form h2 { margin: 0 0 1rem; font-size: 1.6rem; }
+.demo-warning { margin: 0 0 1.3rem; padding: .8rem 1rem; border: 1px solid var(--salmon); border-left-width: 3px; background: rgba(232,165,152,.1); color: var(--white); font-size: .9rem; line-height: 1.5; }
+.field-error { display: block; min-height: 1.2em; margin-top: .2rem; color: #ffaaa0; font-size: .75rem; }
+.payment-field.is-invalid input { border-color: #ffaaa0; }
+.payment-field.is-invalid > span:first-child { color: #ffaaa0; }
+.payment-result { margin-top: 1.5rem; padding: 1.4rem; border: 1px solid var(--line); background: var(--ink-card); text-align: center; }
+.payment-result .form-status { margin-top: 0; }
+.payment-result .button:disabled { opacity: .7; cursor: not-allowed; transform: none; }
+@media (max-width: 760px) {
+  .checkout-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .checkout-form .form-row { grid-template-columns: 1fr; gap: 0; }
+}

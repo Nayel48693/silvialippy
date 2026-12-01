@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Resumo do plano escolhido do Método Lippy.">
+  <meta name="theme-color" content="#1a0f10">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Método Lippy | Silvia Lippy">
+  <meta property="og:description" content="Consulta o teu plano escolhido do Método Lippy.">
+  <meta property="og:image" content="assets/silvia.jpg">
+  <title>Plano do Método Lippy | Silvia Lippy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="site-header" id="topo"><nav class="navbar container" aria-label="Navegação principal">
+    <a class="brand" href="index.html" aria-label="Silvia Lippy — início">SILVIA <span>LIPPY</span></a>
+    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="menu-principal">
+      <li><a href="index.html">Início</a></li><li><a href="sobre.html">Sobre a Silvia</a></li>
+      <li class="music-nav"><a href="musica.html">Música</a><ul class="subnav"><li><a href="https://music.youtube.com/@silvialippy" target="_blank" rel="noopener noreferrer">Ouvir no YouTube</a></li><li><a href="https://open.spotify.com/artist/6OQIh9m3OCPyLSIFdCtcOx" target="_blank" rel="noopener noreferrer">Ouvir no Spotify</a></li></ul></li>
+      <li><a href="aulas.html">Aulas</a></li><li><a href="metodo-lippy.html" aria-current="page">Método Lippy</a></li><li><a href="alunos.html">Alunos</a></li><li><a href="galeria.html">Galeria</a></li><li><a href="agenda.html" data-feature="agenda">Agenda</a></li><li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav></header>
+  <main id="conteudo">
+    <section class="page-hero" aria-labelledby="page-title"><div class="container reveal"><p class="eyebrow">Modo demonstração</p><h1 id="page-title">Pagamento do <em>método</em></h1></div></section>
+    <section class="section lessons-section" aria-labelledby="checkout-title">
+      <div class="container">
+        <div class="checkout-layout">
+          <article class="schedule-card checkout-summary" id="plan-summary" hidden>
+            <p class="eyebrow">Método Lippy</p>
+            <h2 id="checkout-title">Confirma a tua escolha</h2>
+            <h3 id="checkout-plan-name"></h3>
+            <p class="price" id="checkout-plan-price"></p>
+            <a class="button button-outline" href="metodo-lippy.html">Alterar plano</a>
+          </article>
+          <form class="signup-form checkout-form" id="payment-form" novalidate hidden>
+            <h2>Dados de pagamento</h2>
+            <p class="demo-warning" role="note">Modo demonstração — pagamento ainda não ativo. Não introduzas dados reais de cartão.</p>
+            <div class="form-row">
+              <label class="payment-field" for="card-name"><span>Nome no cartão</span><input id="card-name" type="text" autocomplete="cc-name" required aria-describedby="card-name-error"><small class="field-error" id="card-name-error"></small></label>
+              <label class="payment-field" for="card-number"><span>Número do cartão</span><input id="card-number" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="0000 0000 0000 0000" required aria-describedby="card-number-error"><small class="field-error" id="card-number-error"></small></label>
+            </div>
+            <div class="form-row">
+              <label class="payment-field" for="card-exp"><span>Validade (MM/AA)</span><input id="card-exp" type="text" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/AA" required aria-describedby="card-exp-error"><small class="field-error" id="card-exp-error"></small></label>
+              <label class="payment-field" for="card-cvc"><span>CVC</span><input id="card-cvc" type="text" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="000" required aria-describedby="card-cvc-error"><small class="field-error" id="card-cvc-error"></small></label>
+            </div>
+            <label class="payment-field" for="payment-email"><span>Email para receber o método</span><input id="payment-email" type="email" inputmode="email" autocomplete="email" required aria-describedby="payment-email-error"><small class="field-error" id="payment-email-error"></small></label>
+            <p class="form-status" id="payment-status" role="status" aria-live="polite"></p>
+            <button class="button button-primary" id="pay-button" type="submit">Pagar</button>
+          </form>
+          <section class="plan-options" id="plan-options" aria-labelledby="plan-options-title" hidden>
+            <div class="section-heading"><p class="eyebrow">Método Lippy</p><h2 id="plan-options-title">Escolhe um plano</h2></div>
+            <div class="plan-grid">
+              <article class="schedule-card plan-card"><span class="schedule-day">Plano Básico</span><h3>Método Lippy Básico</h3><p class="price">39,90 €</p><a class="button button-outline" href="metodo-checkout.html?plano=basico">Escolher plano</a></article>
+              <article class="schedule-card featured-schedule plan-card"><span class="schedule-day">Plano Intermediário</span><h3>Método Lippy Intermediário</h3><p class="price">59,90 €</p><a class="button button-primary" href="metodo-checkout.html?plano=intermediario">Escolher plano</a></article>
+              <article class="schedule-card plan-card"><span class="schedule-day">Plano Avançado</span><h3>Método Lippy Avançado</h3><p class="price">89,90 €</p><a class="button button-outline" href="metodo-checkout.html?plano=avancado">Escolher plano</a></article>
+            </div>
+          </section>
+        </div>
+        <section class="payment-result" id="payment-result" role="status" aria-live="polite" hidden>
+          <p class="form-status success" id="payment-success"></p>
+          <button class="button button-outline" id="download-method" type="button" disabled>Descarregar o Método Lippy — Disponível em breve</button>
+        </section>
+        <!-- Integração futura: adicionar aqui o processamento real do pagamento. -->
+        <!-- Download futuro: disponibilizar o método apenas após confirmação do pagamento. -->
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-main">
+    <div class="footer-brand"><a class="brand" href="index.html">SILVIA <span>LIPPY</span></a><p>Instrutora de Canto</p></div>
+    <div class="footer-block"><h2>Contactos</h2><a href="https://wa.me/351934918563" target="_blank" rel="noopener noreferrer">WhatsApp: 934 918 563</a><a href="mailto:silvialippy@hotmail.com">silvialippy@hotmail.com</a></div>
+    <div class="footer-block"><h2>Segue a música</h2><div class="social-links"><a href="https://www.instagram.com/silvialippy" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Silvia Lippy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a><a href="https://www.facebook.com/share/18snv7pQ2m/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Silvia Lippy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h2V1.4A25 25 0 0 0 15 1c-3 0-5 1.8-5 5v3H7v4h3v8z"/></svg></a><a href="https://music.youtube.com/@silvialippy" target="_blank" rel="noopener noreferrer" aria-label="Silvia Lippy no YouTube Music"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></a><a href="https://open.spotify.com/artist/6OQIh9m3OCPyLSIFdCtcOx" target="_blank" rel="noopener noreferrer" aria-label="Silvia Lippy no Spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7 10c3.7-1 7.8-.6 10.5 1M8 13c3-.8 6.4-.4 8.7.9M9 16c2.3-.6 4.7-.2 6.5.8"/></svg></a></div></div>
+    <div class="footer-block footer-quick"><h2>Links rápidos</h2><a href="index.html">Início</a><a href="sobre.html">Sobre a Silvia</a><a href="musica.html">Música</a><a href="aulas.html">Aulas</a><a href="metodo-lippy.html">Método Lippy</a><a href="alunos.html">Alunos</a><a href="galeria.html">Galeria</a><a href="agenda.html" data-feature="agenda">Agenda</a><a href="alunos.html" data-feature="testemunhos">Testemunhos</a><a href="contacto.html">Contacto</a><a href="privacidade.html">Privacidade</a></div>
+  </div><div class="container footer-bottom"><p>© 2026 Silvia Lippy. Todos os direitos reservados.</p><a href="#topo">Voltar ao topo ↑</a></div></footer>
+  <a class="whatsapp-float" href="https://wa.me/351934918563" target="_blank" rel="noopener noreferrer" aria-label="Contactar Silvia Lippy pelo WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a11 11 0 0 0-9.5 16.5L5 27l6.7-1.5A11 11 0 1 0 16 4Zm0 20a9 9 0 0 1-4.6-1.3l-.3-.2-3.9.9 1-3.8-.2-.3A9 9 0 1 1 16 24Zm5-6.7c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-.9 1.2-.3.2-.6.1a7.4 7.4 0 0 1-2.2-1.4 8.4 8.4 0 0 1-1.5-1.9c-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a11 11 0 0 0 4.3 3.7c.6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.8-.7 2-1.4s.3-1.3.2-1.4-.2-.2-.5-.4Z"/></svg></a>
+</body>
+</html>
